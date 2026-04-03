@@ -1,0 +1,3 @@
+switch_id=SW-CORE-001
+vendor=OpenFlowLabs
+nonce=2026-04-03T00:00:00Z

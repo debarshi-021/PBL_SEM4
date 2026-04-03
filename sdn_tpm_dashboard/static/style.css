@@ -1,0 +1,114 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c1017;
+  --panel: #171f2d;
+  --text: #e9eefb;
+  --muted: #9faccc;
+  --waiting: #e3b341;
+  --auth: #2ecc71;
+  --reject: #ff5d5d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #1a2438 0%, var(--bg) 55%);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.dashboard {
+  width: min(760px, 92vw);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 1.8rem;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.status {
+  background: var(--panel);
+  border: 2px solid #28354f;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+
+.status .label {
+  margin: 0;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#status-text {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  margin: 0.7rem 0 0.2rem;
+  font-weight: 700;
+}
+
+#status-message {
+  margin: 0.6rem 0;
+  color: #d3dcf5;
+}
+
+.device-path {
+  margin: 0;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.9rem;
+}
+
+.status.waiting {
+  border-color: var(--waiting);
+}
+
+.status.waiting #status-text {
+  color: var(--waiting);
+}
+
+.status.authenticated {
+  border-color: var(--auth);
+}
+
+.status.authenticated #status-text {
+  color: var(--auth);
+}
+
+.status.rejected {
+  border-color: var(--reject);
+}
+
+.status.rejected #status-text {
+  color: var(--reject);
+}
+
+.actions {
+  margin-top: 1.2rem;
+}
+
+button {
+  background: #2b3a5a;
+  color: var(--text);
+  border: 1px solid #4f6898;
+  border-radius: 10px;
+  padding: 0.7rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #354a72;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

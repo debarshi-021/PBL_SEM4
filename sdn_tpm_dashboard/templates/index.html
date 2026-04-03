@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDN Controller Security Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="dashboard">
+    <h1>SDN Controller Security Dashboard</h1>
+
+    <section id="status-box" class="status waiting">
+      <p class="label">Current Status</p>
+      <p id="status-text">WAITING</p>
+      <p id="status-message">Insert a USB device to start authentication.</p>
+      <p id="device-path" class="device-path">Path: N/A</p>
+    </section>
+
+    <div class="actions">
+      <button id="scan-button" type="button">Scan Device</button>
+    </div>
+  </main>
+
+  <script>
+    const statusBox = document.getElementById("status-box");
+    const statusText = document.getElementById("status-text");
+    const statusMessage = document.getElementById("status-message");
+    const devicePath = document.getElementById("device-path");
+    const scanButton = document.getElementById("scan-button");
+
+    function updateStatusUI(payload) {
+      const status = payload.status || "WAITING";
+      statusText.textContent = status;
+      statusMessage.textContent = payload.message || "";
+      devicePath.textContent = `Path: ${payload.path || "N/A"}`;
+
+      statusBox.classList.remove("waiting", "authenticated", "rejected");
+      if (status === "AUTHENTICATED") {
+        statusBox.classList.add("authenticated");
+      } else if (status === "REJECTED") {
+        statusBox.classList.add("rejected");
+      } else {
+        statusBox.classList.add("waiting");
+      }
+    }
+
+    async function fetchStatus() {
+      try {
+        const response = await fetch("/status");
+        const payload = await response.json();
+        updateStatusUI(payload);
+      } catch (error) {
+        console.error("Failed to fetch status", error);
+      }
+    }
+
+    async function triggerManualScan() {
+      scanButton.disabled = true;
+      try {
+        const response = await fetch("/scan", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({}),
+        });
+        const payload = await response.json();
+        updateStatusUI(payload);
+      } catch (error) {
+        console.error("Manual scan failed", error);
+      } finally {
+        scanButton.disabled = false;
+      }
+    }
+
+    scanButton.addEventListener("click", triggerManualScan);
+
+    fetchStatus();
+    setInterval(fetchStatus, 2000);
+  </script>
+</body>
+</html>
